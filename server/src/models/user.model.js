@@ -1,41 +1,56 @@
+
 import mongoose from "mongoose";
 
-const userSchema = mongoose.Schema({
+const userSchema = new mongoose.Schema({
+
     name: {
         type: String,
         required: true,
         trim: true,
-        min: [2, "Name must be 2 characters long"],
-        max: [50, "Name can not be greater than 50 characters long"]
+        minlength: [2, "Name must be at least 2 characters"],
+        maxlength: [50, "Name cannot exceed 50 characters"]
     },
+
     email: {
         type: String,
         required: true,
         unique: true,
-        match: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
         lowercase: true,
         trim: true,
+        match: [
+            /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+            "Please enter a valid email"
+        ]
     },
+
     phone: {
         type: String,
-        match: /^[6-9]\d{9}$/,
+        required: true,
+        match: [
+            /^[6-9]\d{9}$/,
+            "Please enter a valid Indian phone number"
+        ]
     },
+
     passwordHash: {
         type: String,
         required: true,
+        select: false
     },
+
     role: {
         type: String,
         enum: ["seller", "user"],
-        default: "user",
+        default: "user"
     },
+
     refreshToken: {
-        type: String
+        type: String,
+        select: false
     }
+
 }, { timestamps: true });
 
-
-const UserModel = mongoose.model("user", userSchema);
-
+const UserModel = mongoose.model("User", userSchema);
 
 export default UserModel;

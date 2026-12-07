@@ -6,6 +6,7 @@ export const registerValidator = [
         .exists().withMessage("Name is required!").bail()
         .isString().withMessage("Name must be a string").bail()
         .trim()
+        .notEmpty().withMessage("Name cannot be empty").bail()
         .isLength({ min: 2, max: 50 }).withMessage("Name must be between 2 - 50 characters!"),
 
     body("email")
@@ -19,10 +20,10 @@ export const registerValidator = [
         .exists().withMessage("Phone is required!").bail()
         .isString().withMessage("Phone must be a string").bail()
         .trim()
-        .isMobilePhone("en-IN").withMessage("Please enter a valid phone"),
+        .isMobilePhone("en-IN").withMessage("Please enter a valid Indian phone number"),
 
     body("password")
         .exists().withMessage("Password is required").bail()
         .isString().withMessage("Password must be string").bail()
-        .isLength({ min: 6, max: 128 }).withMessage("Password must be between 6 to 128 characters."),
+        .isLength({ min: 8, max: 72 }).withMessage("Password must be between 8 and 72 characters")
 ]

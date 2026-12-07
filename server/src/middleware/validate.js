@@ -7,8 +7,11 @@ export const validateRequest = (req, res, next) => {
     if (!errors.isEmpty()) { 
         return res.status(400).json({
             success: false,
-            message: "Invalid request",
-            errors: errors.array()
+            message: "Validation failed",
+            errors: errors.array().map(error => ({
+                path: error.path,
+                message: error.msg
+            }))
         })
     }
 
