@@ -1,5 +1,8 @@
 import { Router } from "express";
 import { registerUser } from "../controllers/auth.controllers.js";
+import { validateRequest } from "../middleware/validate.js";
+import { registerValidator } from "../validators/auth.validators.js";
+
 
 const router = Router();
 
@@ -10,7 +13,7 @@ const router = Router();
   @params - req.body = { name, email, phone, password }
   @response - res.status = 201 if successful
 */
-router.post("/register", registerUser);
+router.post("/register", registerValidator, validateRequest, registerUser);
 
 
 export default router;
