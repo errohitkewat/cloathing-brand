@@ -1,6 +1,8 @@
 import UserModel from "../models/user.model.js"
 import bcrypt from "bcryptjs";
 import { generateTokens } from "../utils/auth.utils.js";
+import { config } from "../config/config.js";
+
 
 
 // Register User Controller
@@ -143,3 +145,18 @@ export const loginUser = async (req, res) => {
 }
 
 
+
+
+
+// Refresh Tokens Controller 
+export const refreshTokens = async (req, res) => { 
+    try { 
+        const user = req.user;
+    }
+    catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        })    
+    }
+}

@@ -1,7 +1,8 @@
 import { Router } from "express";
-import { loginUser, registerUser } from "../controllers/auth.controllers.js";
+import { loginUser, refreshTokens, registerUser } from "../controllers/auth.controllers.js";
 import { validateRequest } from "../middleware/validate.js";
 import { loginValidator, registerValidator } from "../validators/auth.validators.js";
+import { authenticateUser } from "../validators/authenticateUser.js";
 
 
 const router = Router();
@@ -26,6 +27,16 @@ router.post("/register", registerValidator, validateRequest, registerUser);
   @response - res.status = 200 if successful
 */
 router.post("/login", loginValidator, validateRequest, loginUser);
+
+
+
+
+
+/* 
+  Get - /api/auth/refresh (User can refresh the tokens)
+  @response - res.status = 200 if successful 
+*/
+router.post("/refresh", authenticateUser, refreshTokens);
 
 
 export default router;
