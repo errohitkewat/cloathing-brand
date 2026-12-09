@@ -36,7 +36,7 @@ router.post("/login", loginValidator, validateRequest, loginUser);
   Get - /api/auth/refresh (User can refresh the tokens)
   @response - res.status = 200 if successful 
 */
-router.post("/refresh", authenticateUser, refreshTokens);
+router.post("/refresh", refreshTokens);
 
 
 export default router;

@@ -1,5 +1,5 @@
-import { config } from "../config/config.js";
-import jwt from "jsonwebtoken";
+import { readAccessToken } from "../utils/auth.utils.js";
+
 
 export const authenticateUser = async (req, res, next) => { 
     try {
@@ -12,7 +12,7 @@ export const authenticateUser = async (req, res, next) => {
             })
         }
         
-        const decoded = jwt.verify(accessToken, config.ACCESS_TOKEN_SECRET);
+        const decoded = readAccessToken(accessToken);
 
         req.user = decoded;
 

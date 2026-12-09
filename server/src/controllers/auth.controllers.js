@@ -1,7 +1,6 @@
 import UserModel from "../models/user.model.js"
 import bcrypt from "bcryptjs";
-import { generateTokens } from "../utils/auth.utils.js";
-import { config } from "../config/config.js";
+import { generateTokens, readRefreshToken } from "../utils/auth.utils.js";
 
 
 
@@ -147,16 +146,80 @@ export const loginUser = async (req, res) => {
 
 
 
-
 // Refresh Tokens Controller 
-export const refreshTokens = async (req, res) => { 
-    try { 
-        const user = req.user;
+export const refreshTokens = async (req, res) => {
+    try {
+        const refreshToken = req.cookies?.refreshToken;
+
+        if (!refreshToken) {
+            return res.status(401).json({
+                success: false,
+                message: "Refresh token is required",
+            });
+        }
+
+        const { id, role } = readRefreshToken(refreshToken);
+
+        const user = await UserModel.findById(id).select("+refreshToken");
+
+        if (!user) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid refresh token",
+            });
+        }
+
+        if (refreshToken !== user.refreshToken) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid refresh token",
+            });
+        }
+
+        const { accessToken, refreshToken: newRefreshToken } = generateTokens({ userId: user._id, role: user.role });
+
+        await UserModel.findByIdAndUpdate(user._id, {
+            refreshToken: newRefreshToken,
+        })
+
+        res.cookie("refreshToken", newRefreshToken, {
+            httpOnly: true,
+            sameSite: "strict",
+            secure: false,
+            // secure: config.NODE_ENV === "production",
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+            path: "/",
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Access token refreshed successfully",
+            accessToken,
+        });
+
     }
     catch (error) {
+        if (error.name === "TokenExpiredError") {
+            return res.status(401).json({
+                success: false,
+                message: "Refresh token expired",
+            });
+        }
+
+        if ( error.name === "JsonWebTokenError" || error.name === "NotBeforeError" ) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid refresh token",
+            });
+        }
+
         return res.status(500).json({
             success: false,
-            message: "Internal server error"
-        })    
+            message: "Internal server error",
+        });
     }
-}
+};
+
+
+
+
