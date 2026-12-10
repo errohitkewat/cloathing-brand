@@ -252,3 +252,19 @@ export const getMe = async (req, res) => {
         })
     }
 }
+
+
+
+
+// logout API
+export const logoutUser = async (res, res) => { 
+    try {
+        
+    }
+    catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        })
+    }
+}
