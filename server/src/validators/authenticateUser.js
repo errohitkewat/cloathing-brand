@@ -1,26 +1,28 @@
 import { readAccessToken } from "../utils/auth.utils.js";
 
 
-export const authenticateUser = async (req, res, next) => { 
+export const authenticateUser = async (req, res, next) => {
     try {
-        const accessToken = req.headers.authorization?.split(" ")[1];
+        const authHeader = req.headers.authorization;
 
-        if (!accessToken) { 
+        if (!authHeader || !authHeader.startsWith("Bearer ")) {
             return res.status(401).json({
                 success: false,
-                message: "Access token is required!",
-            })
+                message: "Authentication token is required",
+            });
         }
-        
-        const decoded = readAccessToken(accessToken);
 
+        const accessToken = authHeader.split(" ")[1];
+
+        const decoded = readAccessToken(accessToken);
         req.user = decoded;
 
         next();
     }
     catch (error) {
         return res.status(401).json({
+            success: false,
             message: "Invalid or expired access token",
-        })
+        });
     }
-}
+};

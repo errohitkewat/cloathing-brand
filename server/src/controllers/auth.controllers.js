@@ -223,3 +223,32 @@ export const refreshTokens = async (req, res) => {
 
 
 
+// Me API
+export const getMe = async (req, res) => { 
+    try {
+        const { id, role } = req.user;
+
+        const user = await UserModel.findById(id);
+
+        if (!user) { 
+            return res.status(404).json({
+                success: false,
+                message: "User not found",
+            })
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "User profile fetched successfully",
+            data: {
+                user,
+            },
+        })
+    }
+    catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Internal server error",
+        })
+    }
+}
