@@ -2,8 +2,7 @@ import { Router } from "express";
 import { getMe, loginUser, logoutUser, refreshTokens, registerUser } from "../controllers/auth.controllers.js";
 import { validateRequest } from "../middleware/validate.js";
 import { loginValidator, registerValidator } from "../validators/auth.validators.js";
-import { authenticateUser } from "../validators/authenticateUser.js";
-
+import { authenticateUser } from "../middleware/authenticateUser.js";
 
 const router = Router();
 
@@ -50,7 +49,7 @@ router.get("/me", authenticateUser, getMe);
 /* 
   GET - /api/auth/logout
 */
-router.get("/logout", authenticateUser, logoutUser);
+// router.get("/logout", authenticateUser, logoutUser);
 
 
 

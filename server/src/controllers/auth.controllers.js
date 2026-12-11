@@ -257,7 +257,7 @@ export const getMe = async (req, res) => {
 
 
 // logout API
-export const logoutUser = async (res, res) => { 
+export const logoutUser = async (req, res) => { 
     try {
         
     }
